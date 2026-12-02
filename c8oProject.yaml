@@ -40,7 +40,7 @@
     
     The emails take the language of the lang input (en, fr, es, it or zh-CN, else en). Password reset and account confirmation links are valid for 15 minutes.
     '
-  version: 8.0.1.0
+  version: 8.0.1.1
   ↓lib_usermanager_fullsync [connectors.FullSyncConnector]: 🗏 connectors/lib_usermanager_fullsync.yaml
   ↓AddUser [sequences.GenericSequence]: 🗏 sequences/AddUser.yaml
   ↓CheckSecureToken [sequences.GenericSequence]: 🗏 sequences/CheckSecureToken.yaml
