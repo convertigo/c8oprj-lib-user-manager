@@ -20,6 +20,7 @@
     The caller of a sequence step, such as C8Oforms LoginAD, keeps its own login policy.
   expression: |
     include("js/directorySignInPolicy.js");
+    include("js/directoryIdentity.js");
     var directSignIn = isDirectLibUserManagerRequest(context.httpServletRequest);
     var directSignInGroups = [];
     if (directSignIn) {
@@ -34,6 +35,7 @@
       groupAttribute = trustedDirectorySetting("lib_UserManager.LDAP_GROUP_OBJECT_CLASS", false) || "group";
       groupDisplayAttribute = trustedDirectorySetting("lib_UserManager.LDAP_GROUP_DISPLAY_ATTRIBUTE", false) || "cn";
       casesensitive = trustedDirectorySetting("C8Oforms.LDAP_AD_Casesentsitive", false) || "true";
+      knownUsers = "";
     }
 ↓SignInLDAP [steps.SimpleStep-1758722094891]: 
   expression: |
@@ -153,7 +155,11 @@
                 var cnAttr = entry.getAttributes().get("cn");
                 if (cnAttr != null) userCN = cnAttr.get();
     
-                lap("Traitement attributs utilisateur (mail, cn) OK");
+                // The identity is the user id of the directory entry, not the login as typed
+                var directoryUser = directoryUserId(entry.getAttributes().get(String(userIdAttribute)), uidUser);
+                canonicalUser = resolveDirectoryIdentity(directoryUser, casesensitive, parseKnownUsers(knownUsers));
+    
+                lap("Traitement attributs utilisateur (mail, cn, identifiant) OK");
     
                 // Fermer la connexion initiale
                 if (conn != null) {
@@ -375,9 +381,9 @@
             - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
             - com.twinsoft.convertigo.beans.common.XMLVector: 
               - java.lang.String: 
-                - ↑value: 1758721986139
+                - ↑value: 1758730947674
               - java.lang.String: 
-                - ↑value: ./user/text()
+                - ↑value: ./text()
     ↓IterateOnExistingGroups [steps.IteratorStep-1758731325118]: 
       comment: Remove this user from all the ad groups he may belong
       sourceDefinition: 
@@ -407,9 +413,9 @@
                 - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
                 - com.twinsoft.convertigo.beans.common.XMLVector: 
                   - java.lang.String: 
-                    - ↑value: 1758721986139
+                    - ↑value: 1758730947674
                   - java.lang.String: 
-                    - ↑value: ./user/text()
+                    - ↑value: ./text()
           ↓group [variables.StepVariable-1758731325130]: 
             sourceDefinition: 
               - xmlizable: 
@@ -670,3 +676,5 @@
 ↓casesensitive [variables.RequestableVariable-1774621101772]: 
   comment: If false, user ids are normalized to lowercase before mirroring LDAP groups.
   value: ${C8Oforms.LDAP_AD_Casesentsitive=true}
+↓knownUsers [variables.RequestableVariable-1796230000101]: 
+  comment: 'Identities the calling application already has for this login, as a JSON array of strings. The one equal to the directory identity ignoring case is kept, so that a person signing in with another case is not split into a second user. Ignored on direct client calls.'

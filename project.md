@@ -1800,6 +1800,14 @@ The display name attribute for groups
 </tr>
 <tr>
 <td>
+<img src="https://github.com/convertigo/convertigo/blob/develop/engine/src/com/twinsoft/convertigo/beans/variables/images/variable_color_16x16.png?raw=true "  alt="RequestableVariable" >&nbsp;knownUsers
+</td>
+<td>
+Identities the calling application already has for this login, as a JSON array of strings. The one equal to the directory identity ignoring case is kept, so that a person signing in with another case is not split into a second user. Ignored on direct client calls.
+</td>
+</tr>
+<tr>
+<td>
 <img src="https://github.com/convertigo/convertigo/blob/develop/engine/src/com/twinsoft/convertigo/beans/variables/images/variable_color_16x16.png?raw=true "  alt="RequestableVariable" >&nbsp;ldapBasePath
 </td>
 <td>

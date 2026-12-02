@@ -236,6 +236,8 @@ Accounts created by the anonymous form publication of earlier C8Oforms versions 
 | lib_UserManager.ldapDomainName                  | optional | Domain prefix helper for user login |
 | lib_UserManager.ldapDirectSignInGroups          | optional | Groups (comma or semicolon separated) whose members may call `SignInLDAPBulk` directly from a client, `*` for any directory user; empty (default) refuses direct calls. A sequence of another project calling it keeps its own policy |
 
+The signed-in user is the value of the `LDAP_USER_ID_ATTRIBUTE` attribute of the directory entry, whatever the case typed at sign-in (lowercased when `C8Oforms.LDAP_AD_Casesentsitive` is `false`). A calling sequence may pass, in `knownUsers`, the identities it already has for the login: the one equal to the directory identity ignoring case is kept.
+
 <a id="auth-mode-oauth-openid"></a>
 ### OpenID/OAuth Login (Google, Microsoft, LinkedIn, OpenID)
 

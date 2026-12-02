@@ -122,6 +122,8 @@ Accounts created by the anonymous form publication of earlier C8Oforms versions 
 | lib_UserManager.ldapDomainName                  | optional | Domain prefix helper for user login |
 | lib_UserManager.ldapDirectSignInGroups          | optional | Groups (comma or semicolon separated) whose members may call `SignInLDAPBulk` directly from a client, `*` for any directory user; empty (default) refuses direct calls. A sequence of another project calling it keeps its own policy |
 
+The signed-in user is the value of the `LDAP_USER_ID_ATTRIBUTE` attribute of the directory entry, whatever the case typed at sign-in (lowercased when `C8Oforms.LDAP_AD_Casesentsitive` is `false`). A calling sequence may pass, in `knownUsers`, the identities it already has for the login: the one equal to the directory identity ignoring case is kept.
+
 <a id="auth-mode-oauth-openid"></a>
 ### OpenID/OAuth Login (Google, Microsoft, LinkedIn, OpenID)
 
@@ -698,6 +700,9 @@ Sign in using an ActiveDirectory account. Will also return the list of groups th
 </tr>
 <tr>
 <td>groupDisplayAttribute</td><td>The display name attribute for groups</td>
+</tr>
+<tr>
+<td>knownUsers</td><td>Identities the calling application already has for this login, as a JSON array of strings. The one equal to the directory identity ignoring case is kept, so that a person signing in with another case is not split into a second user. Ignored on direct client calls.</td>
 </tr>
 <tr>
 <td>ldapBasePath</td><td>The LDAP user user to sign in. May be a valid domain account ex: 'DOMAIN\user' or the user's email ex: 'user@domain.com' or just the users full name ex:  'John doe'</td>
