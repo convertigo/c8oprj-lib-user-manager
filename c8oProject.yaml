@@ -14,6 +14,8 @@
     
     | symbol                               | Usage                                     |
     |--------------------------------------|-------------------------------------------|
+    | lib_UserManager.context.timeout      | Context inactivity timeout in seconds (default 60) |
+    | lib_UserManager.http_session.timeout | HTTP session inactivity timeout in seconds for sessions initiated by this project (default 60) |
     | lib_UserManager.adminPassword.secret | LDAP admin account password               |
     | lib_UserManager.adminUser	           | LDAP admin account user                   |
     | lib_UserManager.ldapBasePath		   | LDAP Search Root Path                     |
@@ -40,7 +42,9 @@
     
     The emails take the language of the lang input (en, fr, es, it or zh-CN, else en). Password reset and account confirmation links are valid for 15 minutes.
     '
-  version: 8.0.1.2
+  contextTimeout: ${lib_UserManager.context.timeout=60}
+  httpSessionTimeout: ${lib_UserManager.http_session.timeout=60}
+  version: 8.0.1.3
   ↓lib_usermanager_fullsync [connectors.FullSyncConnector]: 🗏 connectors/lib_usermanager_fullsync.yaml
   ↓AddUser [sequences.GenericSequence]: 🗏 sequences/AddUser.yaml
   ↓CheckSecureToken [sequences.GenericSequence]: 🗏 sequences/CheckSecureToken.yaml

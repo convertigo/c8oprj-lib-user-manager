@@ -16,6 +16,8 @@ When using user/password, the library will use the **lib_usermanager_fullsync** 
 
 | symbol                               | Usage                                     |
 |--------------------------------------|-------------------------------------------|
+| lib_UserManager.context.timeout      | Context inactivity timeout in seconds (default 60) |
+| lib_UserManager.http_session.timeout | HTTP session inactivity timeout in seconds for sessions initiated by this project (default 60) |
 | lib_UserManager.adminPassword.secret | LDAP admin account password               |
 | lib_UserManager.adminUser	           | LDAP admin account user                   |
 | lib_UserManager.ldapBasePath		   | LDAP Search Root Path                     |
